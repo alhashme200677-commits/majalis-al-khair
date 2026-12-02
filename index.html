@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#145c4b">
+  <title>مجالس الخير</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">م</div><div><strong>مجالس الخير</strong><small>مواعيد المجالس والمناسبات</small></div></div>
+  <button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">أهلاً بكم في</p>
+    <h1>مجالس الخير</h1>
+    <p>تابع الدروس والمولد والحضرات والحوليات والزيارات والمناسبات في مدينتك.</p>
+    <div class="hero-actions">
+      <button class="primary" data-view="calendar">استعرض المواعيد</button>
+      <button class="ghost" data-view="about">عن التطبيق</button>
+    </div>
+  </section>
+
+  <nav class="tabs" aria-label="التنقل">
+    <button class="tab active" data-view="home">الرئيسية</button>
+    <button class="tab" data-view="calendar">المواعيد</button>
+    <button class="tab" data-view="add">إضافة مناسبة</button>
+    <button class="tab" data-view="settings">المدن</button>
+    <button class="tab" data-view="about">عن التطبيق</button>
+  </nav>
+
+  <section id="homeView" class="view">
+    <div class="section-head"><div><p class="eyebrow">نظرة عامة</p><h2>المناسبات القادمة</h2></div><span class="pill">نسخة تجريبية</span></div>
+    <div class="stats">
+      <article class="stat"><b id="eventCount">0</b><span>مناسبة مسجلة</span></article>
+      <article class="stat"><b id="cityCount">0</b><span>مدينة مختارة</span></article>
+      <article class="stat"><b>هـ</b><span>الهجري هو الأساس</span></article>
+    </div>
+    <div id="upcomingList" class="event-list"></div>
+  </section>
+
+  <section id="calendarView" class="view hidden">
+    <div class="section-head"><div><p class="eyebrow">جدول المجالس</p><h2>كل المواعيد</h2></div></div>
+    <div class="filters">
+      <input id="searchEvents" placeholder="ابحث باسم المناسبة أو المدينة">
+      <select id="typeFilter"><option value="">كل الأنواع</option><option>درس</option><option>مولد</option><option>حضرة</option><option>حولية</option><option>زيارة</option><option>أخرى</option></select>
+    </div>
+    <div id="allEventsList" class="event-list"></div>
+  </section>
+
+  <section id="addView" class="view hidden">
+    <div class="section-head"><div><p class="eyebrow">للمشرف</p><h2 id="formTitle">إضافة مناسبة</h2></div><span class="pill">تجربة محلية</span></div>
+    <form id="eventForm" class="panel">
+      <input type="hidden" id="eventId">
+      <label>اسم المناسبة<input id="title" required placeholder="مثال: مجلس المولد النبوي"></label>
+      <div class="form-grid">
+        <label>نوع المناسبة<select id="type"><option>درس</option><option>مولد</option><option>حضرة</option><option>حولية</option><option>زيارة</option><option>أخرى</option></select></label>
+        <label>المدينة<input id="city" required placeholder="مثال: تريم"></label>
+      </div>
+      <label>المكان<input id="venue" required placeholder="اسم المسجد أو المكان"></label>
+      <label>التفاصيل<textarea id="details" rows="2" placeholder="تفاصيل إضافية (اختياري)"></textarea></label>
+      <div class="form-grid">
+        <label>التاريخ الهجري<input id="hijriDate" required placeholder="مثال: 15 شعبان 1448 هـ"></label>
+        <label>التاريخ الميلادي المقابل<input id="gregDate" type="date"></label>
+      </div>
+      <div class="form-grid">
+        <label>الوقت<input id="time" type="time" required></label>
+        <label>نمط التكرار<select id="recurrence"><option value="once">مرة واحدة</option><option value="daily">يومياً</option><option value="weekly">أسبوعياً</option><option value="monthly">شهرياً</option><option value="yearly">سنوياً</option></select></label>
+      </div>
+      <div id="recurrenceOptions" class="subpanel">
+        <strong>تفاصيل التكرار</strong>
+        <p class="hint">يمكن اختيار أكثر من يوم. وفي الشهري والسنوي يمكن تحديد ترتيب اليوم من الأسبوع.</p>
+        <div id="weeklyDays" class="checks">
+          <label><input type="checkbox" value="الأحد"> الأحد</label><label><input type="checkbox" value="الاثنين"> الاثنين</label>
+          <label><input type="checkbox" value="الثلاثاء"> الثلاثاء</label><label><input type="checkbox" value="الأربعاء"> الأربعاء</label>
+          <label><input type="checkbox" value="الخميس"> الخميس</label><label><input type="checkbox" value="الجمعة"> الجمعة</label>
+          <label><input type="checkbox" value="السبت"> السبت</label>
+        </div>
+        <div class="form-grid">
+          <label>قاعدة اليوم<select id="dayRule"><option value="date">رقم يوم من الشهر</option><option value="ordinal">ترتيب يوم الأسبوع</option></select></label>
+          <label>رقم اليوم / الترتيب<select id="dayNumber"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="last">الأخير</option></select></label>
+        </div>
+        <div class="form-grid">
+          <label>يوم الأسبوع<select id="weekday"><option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option><option>الجمعة</option><option>السبت</option></select></label>
+          <label>الشهر (للتكرار السنوي)<select id="annualMonth"><option>محرم</option><option>صفر</option><option>ربيع الأول</option><option>ربيع الآخر</option><option>جمادى الأولى</option><option>جمادى الآخرة</option><option>رجب</option><option>شعبان</option><option>رمضان</option><option>شوال</option><option>ذو القعدة</option><option>ذو الحجة</option></select></label>
+        </div>
+      </div>
+      <div class="form-actions"><button class="primary" type="submit">حفظ المناسبة</button><button class="ghost" type="button" id="resetForm">مسح الحقول</button></div>
+      <p class="hint">هذه النسخة تحفظ البيانات على هذا الجهاز فقط. تسجيل دخول المشرف والمزامنة بين الأجهزة سيضافان في مرحلة ربط قاعدة البيانات.</p>
+    </form>
+  </section>
+
+  <section id="settingsView" class="view hidden">
+    <div class="section-head"><div><p class="eyebrow">التنبيهات</p><h2>المدن التي تتابعها</h2></div></div>
+    <div class="panel">
+      <p>اختر المدن التي ترغب في متابعة مناسباتها. ستُستخدم هذه الاختيارات لاحقاً لتخصيص الإشعارات.</p>
+      <div id="cityChoices" class="checks city-checks"></div>
+      <button class="primary" id="saveCities">حفظ المدن المختارة</button>
+      <p id="cityMessage" class="hint"></p>
+    </div>
+  </section>
+
+  <section id="aboutView" class="view hidden">
+    <div class="panel about-card">
+      <div class="about-icon">م</div><p class="eyebrow">عن التطبيق</p><h2>مجالس الخير</h2>
+      <p>منصة لتنظيم ومتابعة الدروس والمولد والحضرات والحوليات والزيارات وسائر المناسبات.</p>
+      <div class="credit"><span>فكرة وإنشاء وتطوير</span><strong>عبدالرحمن أبو بكر محمد العيدروس</strong></div>
+      <button class="primary" id="contactBtn">راسل صاحب التطبيق</button>
+      <p class="hint">لن يظهر رقم الهاتف في صفحة التطبيق. نموذج الرسائل يحتاج إلى ربط بخادم آمن حتى تصلك الرسائل فعلياً.</p>
+    </div>
+  </section>
+</main>
+
+<footer>مجالس الخير <span>•</span> نسخة أولية قابلة للتطوير</footer>
+
+<dialog id="contactDialog">
+  <form method="dialog" id="contactForm" class="dialog-form">
+    <button class="close" value="cancel" aria-label="إغلاق">×</button>
+    <h2>راسل صاحب التطبيق</h2>
+    <label>اسمك<input id="senderName" required placeholder="اكتب اسمك"></label>
+    <label>رسالتك<textarea id="senderMessage" required rows="4" placeholder="اكتب استفسارك أو اقتراحك"></textarea></label>
+    <button class="primary" type="submit">إرسال تجريبي</button>
+    <p class="hint">الإرسال هنا تجريبي ولا يصل لصاحب التطبيق قبل ربط خدمة الرسائل بالخادم.</p>
+    <p id="contactStatus" class="hint"></p>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
